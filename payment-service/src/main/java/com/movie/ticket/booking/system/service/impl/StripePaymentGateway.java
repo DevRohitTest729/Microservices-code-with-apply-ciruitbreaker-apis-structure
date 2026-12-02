@@ -1,0 +1,54 @@
+package com.movie.ticket.booking.system.service.impl;
+
+import com.movie.ticket.booking.system.dtos.BookingDTO;
+import com.movie.ticket.booking.system.dtos.BookingStatus;
+import com.movie.ticket.booking.system.enums.PaymentStatus;
+import com.stripe.Stripe;
+import com.stripe.exception.StripeException;
+import com.stripe.model.Charge;
+import com.stripe.model.PaymentIntent;
+import com.stripe.param.PaymentIntentCreateParams;
+import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Service
+@Slf4j
+public class StripePaymentGateway {
+
+    @Value("${stripe.secretKye}")
+    private String secretKey;
+
+    @PostConstruct
+    public void init() {
+        Stripe.apiKey = secretKey;
+    }
+
+    public void makePayment(BookingDTO bookingDTO) {
+        try {
+            PaymentIntentCreateParams params = new PaymentIntentCreateParams.Builder()
+                    .setAmount(bookingDTO.getBookingAmt().longValue() * 100)
+                    .setPaymentMethod("pm_card_in")
+                    .setCurrency("inr")
+                    .setDescription("test payment")
+                    .setConfirm(true)
+                    .setAutomaticPaymentMethods(
+                            PaymentIntentCreateParams.AutomaticPaymentMethods.builder()
+                                    .setEnabled(true)
+                                    .setAllowRedirects(
+                                            PaymentIntentCreateParams.AutomaticPaymentMethods.AllowRedirects.NEVER
+                                    )
+                                    .build()
+                    )
+                    .build();
+            PaymentIntent paymentIntent = PaymentIntent.create(params);
+            bookingDTO.setBookingStatus(BookingStatus.CONFIRMED);
+        } catch (StripeException e) {
+            log.error("payment fail at the gateway level with exception::" + e.getMessage());
+        }
+    }
+}
