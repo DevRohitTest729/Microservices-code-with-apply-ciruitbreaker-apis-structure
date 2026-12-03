@@ -19,8 +19,6 @@ public class PaymentServiceKafkaPublisher {
         try {
             log.info("publishing booking details back to payment response topic::{}", bookingDTO);
             String bookingDtoString = objectMapper.writeValueAsString(bookingDTO);
-            System.out.println("11111111111");
-            System.out.println(bookingDtoString);
             this.kafkaTemplate.send("payment-response",bookingDtoString);
             System.out.println(bookingDTO);
         } catch (Exception e) {

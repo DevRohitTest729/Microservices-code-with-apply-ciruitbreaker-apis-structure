@@ -14,11 +14,10 @@ import tools.jackson.databind.ObjectMapper;
 public class BookingServiceKafkaListener {
 
     private final ObjectMapper objectMapper;
-    private  final BookingService bookingService;
+    private final BookingService bookingService;
 
     @KafkaListener(topics = "payment-response", groupId = "paymentresponse1")
     public void receivedFromPaymentResponseTopics(String bookingDTOJson) {
-        System.out.println("00000000000000000000000000000");
         System.out.println(bookingDTOJson);
         String bookingDTOJsonClean = objectMapper.readValue(bookingDTOJson, String.class);
         System.out.println(bookingDTOJsonClean);
@@ -30,7 +29,7 @@ public class BookingServiceKafkaListener {
             System.out.println(bookingDTO2);
         } catch (Exception e) {
             System.out.println(e.getMessage());
-            log.info("error while receiving confimation booking details from " + "payment-resposne kafka topics"+e.getMessage());
+            log.info("error while receiving confimation booking details from " + "payment-resposne kafka topics" + e.getMessage());
 
         }
 

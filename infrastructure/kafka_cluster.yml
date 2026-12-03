@@ -30,7 +30,7 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_COMPRESSION_TYPE: producer
     volumes:
-      - "./volumes/kafka/broker-1:/var/lib/kafka/data"
+      - "./z2/volumes/kafka/broker-1:/var/lib/kafka/data"
 
   kafka-broker-2:
     image: confluentinc/cp-kafka:7.0.1
@@ -46,7 +46,7 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_COMPRESSION_TYPE: producer
     volumes:
-      - "./volumes/kafka/broker-2:/var/lib/kafka/data"
+      - "./z2/volumes/kafka/broker-2:/var/lib/kafka/data"
 
   kafka-broker-3:
     image: confluentinc/cp-kafka:7.0.1
@@ -62,7 +62,7 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 3
       KAFKA_COMPRESSION_TYPE: producer
     volumes:
-      - "./volumes/kafka/broker-3:/var/lib/kafka/data"
+      - "./z2/volumes/kafka/broker-3:/var/lib/kafka/data"
 
   kafka-manager:
     image: hlebalbau/kafka-manager:stable

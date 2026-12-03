@@ -14,5 +14,5 @@ services:
       ZOOKEEPER_SERVERS: zookeeper:2888:3888
       KAFKA_OPTS: "-Dzookeeper.4lw.commands.whitelist=ruok"
     volumes:
-      - "./volumes/zookeeper/data:/var/lib/zookeeper/data"
-      - "./volumes/zookeeper/transactions:/var/lib/zookeeper/log"
+      - "./z2/volumes/zookeeper/data:/var/lib/zookeeper/data"
+      - "./z2/volumes/zookeeper/transactions:/var/lib/zookeeper/log"

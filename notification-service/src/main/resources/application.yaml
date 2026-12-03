@@ -17,11 +17,36 @@
 
 
 server:
-  port: ${SERVER_PORT:8083}
+  port: ${SERVER_PORT:8085}
 
 spring:
   application:
     name: ${SPRING_APPLICATION_NAME:notification-service}
+
+  kafka:
+    consumer:
+      bootstrap-servers:
+        - "localhost:19092"
+        - "localhost:29092"
+        - "localhost:39092"
+      key-serializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonDeserializer
+
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: roh
+    password:
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 3000
+          writetimeout: 5000
 
 
 eureka:
